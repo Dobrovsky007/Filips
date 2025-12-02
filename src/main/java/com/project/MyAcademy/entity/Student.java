@@ -1,5 +1,9 @@
 package com.project.MyAcademy.entity;
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,4 +27,9 @@ public class Student {
 
     @Column(name = "email")
     private String email;
+
+    @ManyToMany(mappedBy = "students", cascade = {CascadeType.DETACH, CascadeType.MERGE, 
+                                                   CascadeType.PERSIST, CascadeType.REFRESH})
+    @JsonIgnoreProperties("students")
+    private List<Course> courses;
 }
