@@ -18,19 +18,19 @@ public class Main {
         CourseService courseService = context.getBean(CourseService.class);
         ReviewService reviewService = context.getBean(ReviewService.class);
         
-        System.out.println("\n========== TESTING STUDENT SERVICE ==========");
+        System.out.println("\nTESTING STUDENT SERVICE");
         testStudentOperations(studentService);
         
-        System.out.println("\n========== TESTING INSTRUCTOR SERVICE ==========");
+        System.out.println("\nTESTING INSTRUCTOR SERVICE");
         testInstructorOperations(instructorService, instructorDetailService);
         
-        System.out.println("\n========== TESTING COURSE SERVICE ==========");
+        System.out.println("\nTESTING COURSE SERVICE");
         testCourseOperations(courseService, instructorService);
         
-        System.out.println("\n========== TESTING REVIEW SERVICE ==========");
+        System.out.println("\nTESTING REVIEW SERVICE");
         testReviewOperations(reviewService, courseService);
         
-        System.out.println("\n========== TESTING RELATIONSHIPS ==========");
+        System.out.println("\nTESTING RELATIONSHIPS");
         testRelationships(studentService, courseService, instructorService);
         
         SpringApplication.exit(context);
@@ -38,11 +38,10 @@ public class Main {
     
     private static void testStudentOperations(StudentService studentService) {
         try {
-            // Get student by ID
+            
             var student = studentService.getStudentById(1);
             System.out.println("✓ Student found: " + student.getFirstName() + " " + student.getLastName());
             
-            // Add new student
             Student newStudent = new Student();
             newStudent.setFirstName("Jane");
             newStudent.setLastName("Doe");
@@ -50,12 +49,10 @@ public class Main {
             var savedStudent = studentService.addStudent(newStudent);
             System.out.println("✓ New student added: " + savedStudent.getFirstName() + " " + savedStudent.getLastName());
             
-            // Update student
             savedStudent.setEmail("jane.updated@example.com");
             var updatedStudent = studentService.updateStudent(savedStudent.getId(), savedStudent);
             System.out.println("✓ Student updated: " + updatedStudent.getEmail());
             
-            // Delete student
             studentService.deleteStudent(savedStudent.getId());
             System.out.println("✓ Student deleted successfully");
             
@@ -67,11 +64,9 @@ public class Main {
     private static void testInstructorOperations(InstructorService instructorService, 
                                                    InstructorDetailService instructorDetailService) {
         try {
-            // Get instructor by ID
             var instructor = instructorService.getInstructorById(1);
             System.out.println("✓ Instructor found: " + instructor.getFirstName() + " " + instructor.getLastName());
             
-            // Get instructor detail
             if (instructor.getInstructorDetail() != null) {
                 var detail = instructorDetailService.getInstructorDetailById(instructor.getInstructorDetail().getId());
                 System.out.println("✓ Instructor detail: " + detail.getYoutubeChannel() + ", Hobby: " + detail.getHobby());
@@ -84,7 +79,6 @@ public class Main {
     
     private static void testCourseOperations(CourseService courseService, InstructorService instructorService) {
         try {
-            // Get course by ID
             var course = courseService.getCourseById(1);
             System.out.println("✓ Course found: " + course.getTitle());
             
@@ -100,7 +94,7 @@ public class Main {
     
     private static void testReviewOperations(ReviewService reviewService, CourseService courseService) {
         try {
-            // Get review by ID
+ 
             var review = reviewService.getReviewById(1);
             System.out.println("✓ Review found: " + review.getComment());
             
@@ -116,7 +110,7 @@ public class Main {
     private static void testRelationships(StudentService studentService, CourseService courseService, 
                                            InstructorService instructorService) {
         try {
-            // Test Many-to-Many: Student-Course
+
             var student = studentService.getStudentById(1);
             if (student.getCourses() != null && !student.getCourses().isEmpty()) {
                 System.out.println("✓ Student " + student.getFirstName() + " is enrolled in " + 
@@ -126,7 +120,6 @@ public class Main {
                 }
             }
             
-            // Test One-to-Many: Instructor-Courses
             var instructor = instructorService.getInstructorById(1);
             if (instructor.getCourses() != null && !instructor.getCourses().isEmpty()) {
                 System.out.println("✓ Instructor " + instructor.getFirstName() + " teaches " + 
@@ -136,7 +129,6 @@ public class Main {
                 }
             }
             
-            // Test One-to-Many: Course-Reviews
             var course = courseService.getCourseById(1);
             if (course.getReviews() != null && !course.getReviews().isEmpty()) {
                 System.out.println("✓ Course '" + course.getTitle() + "' has " + 
