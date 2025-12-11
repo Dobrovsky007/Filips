@@ -40,24 +40,24 @@ public class Main {
         try {
             
             var student = studentService.getStudentById(1);
-            System.out.println("✓ Student found: " + student.getFirstName() + " " + student.getLastName());
+            System.out.println("Student found: " + student.getFirstName() + " " + student.getLastName());
             
             Student newStudent = new Student();
             newStudent.setFirstName("Jane");
             newStudent.setLastName("Doe");
             newStudent.setEmail("jane.doe@example.com");
             var savedStudent = studentService.addStudent(newStudent);
-            System.out.println("✓ New student added: " + savedStudent.getFirstName() + " " + savedStudent.getLastName());
+            System.out.println("New student added: " + savedStudent.getFirstName() + " " + savedStudent.getLastName());
             
             savedStudent.setEmail("jane.updated@example.com");
             var updatedStudent = studentService.updateStudent(savedStudent.getId(), savedStudent);
-            System.out.println("✓ Student updated: " + updatedStudent.getEmail());
+            System.out.println("Student updated: " + updatedStudent.getEmail());
             
             studentService.deleteStudent(savedStudent.getId());
-            System.out.println("✓ Student deleted successfully");
+            System.out.println("Student deleted successfully");
             
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
     
@@ -65,22 +65,22 @@ public class Main {
                                                    InstructorDetailService instructorDetailService) {
         try {
             var instructor = instructorService.getInstructorById(1);
-            System.out.println("✓ Instructor found: " + instructor.getFirstName() + " " + instructor.getLastName());
+            System.out.println("Instructor found: " + instructor.getFirstName() + " " + instructor.getLastName());
             
             if (instructor.getInstructorDetail() != null) {
                 var detail = instructorDetailService.getInstructorDetailById(instructor.getInstructorDetail().getId());
-                System.out.println("✓ Instructor detail: " + detail.getYoutubeChannel() + ", Hobby: " + detail.getHobby());
+                System.out.println("Instructor detail: " + detail.getYoutubeChannel() + ", Hobby: " + detail.getHobby());
             }
             
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
     
     private static void testCourseOperations(CourseService courseService, InstructorService instructorService) {
         try {
             var course = courseService.getCourseById(1);
-            System.out.println("✓ Course found: " + course.getTitle());
+            System.out.println("Course found: " + course.getTitle());
             
             if (course.getInstructor() != null) {
                 System.out.println("  Taught by: " + course.getInstructor().getFirstName() + " " + 
@@ -88,7 +88,7 @@ public class Main {
             }
             
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
     
@@ -96,14 +96,14 @@ public class Main {
         try {
  
             var review = reviewService.getReviewById(1);
-            System.out.println("✓ Review found: " + review.getComment());
+            System.out.println("Review found: " + review.getComment());
             
             if (review.getCourse() != null) {
-                System.out.println("  For course: " + review.getCourse().getTitle());
+                System.out.println("For course: " + review.getCourse().getTitle());
             }
             
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
     
@@ -113,7 +113,7 @@ public class Main {
 
             var student = studentService.getStudentById(1);
             if (student.getCourses() != null && !student.getCourses().isEmpty()) {
-                System.out.println("✓ Student " + student.getFirstName() + " is enrolled in " + 
+                System.out.println("Student " + student.getFirstName() + " is enrolled in " + 
                                    student.getCourses().size() + " course(s)");
                 for (Course course : student.getCourses()) {
                     System.out.println("  - " + course.getTitle());
@@ -122,7 +122,7 @@ public class Main {
             
             var instructor = instructorService.getInstructorById(1);
             if (instructor.getCourses() != null && !instructor.getCourses().isEmpty()) {
-                System.out.println("✓ Instructor " + instructor.getFirstName() + " teaches " + 
+                System.out.println("Instructor " + instructor.getFirstName() + " teaches " + 
                                    instructor.getCourses().size() + " course(s)");
                 for (Course course : instructor.getCourses()) {
                     System.out.println("  - " + course.getTitle());
@@ -131,7 +131,7 @@ public class Main {
             
             var course = courseService.getCourseById(1);
             if (course.getReviews() != null && !course.getReviews().isEmpty()) {
-                System.out.println("✓ Course '" + course.getTitle() + "' has " + 
+                System.out.println("Course '" + course.getTitle() + "' has " + 
                                    course.getReviews().size() + " review(s)");
                 for (Review review : course.getReviews()) {
                     System.out.println("  - " + review.getComment());
@@ -139,7 +139,7 @@ public class Main {
             }
             
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
