@@ -7,7 +7,10 @@ import lombok.*;
 
 @Entity
 @Table(name = "review")
-@Data
+@Getter
+@Setter
+@ToString(exclude = {"course"})
+@EqualsAndHashCode(exclude = {"course"})
 @AllArgsConstructor
 @NoArgsConstructor
 public class Review {

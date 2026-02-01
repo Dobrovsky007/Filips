@@ -10,7 +10,10 @@ import lombok.*;
 
 @Entity
 @Table(name = "course")
-@Data
+@Getter
+@Setter
+@ToString(exclude = {"instructor", "reviews", "students"})
+@EqualsAndHashCode(exclude = {"instructor", "reviews", "students"})
 @AllArgsConstructor
 @NoArgsConstructor
 public class Course {
@@ -29,7 +32,7 @@ public class Course {
     @JsonIgnoreProperties("courses")
     private Instructor instructor;
 
-    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnoreProperties("course")
     private List<Review> reviews;
 
