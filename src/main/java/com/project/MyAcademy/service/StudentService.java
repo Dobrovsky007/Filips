@@ -7,8 +7,10 @@ import org.springframework.stereotype.Service;
 
 import com.project.MyAcademy.dto.StudentBasicDTO;
 import com.project.MyAcademy.dto.StudentDetailDTO;
+import com.project.MyAcademy.dto.StudentPublicDto;
 import com.project.MyAcademy.entity.Course;
 import com.project.MyAcademy.entity.Student;
+import com.project.MyAcademy.exception.ResourceNotFoundException;
 import com.project.MyAcademy.repository.StudentRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -58,6 +60,13 @@ public class StudentService {
         return convertToDetailDTO(student);
     }
     
+    // Retrieve student by ID as public DTO
+    public StudentPublicDto getStudentPublicById(int id) {
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
+        return convertToPublicDto(student);
+    }
+    
     // Check if student exists using repository
     public boolean studentExists(int id) {
         return studentRepository.existsById(id);
@@ -98,6 +107,18 @@ public class StudentService {
                 fullName,
                 student.getLastName(),
                 courseNames
+        );
+    }
+    
+    // Helper method to convert Student entity to StudentPublicDto
+    private StudentPublicDto convertToPublicDto(Student student) {
+        int coursesCount = student.getCourses() != null ? student.getCourses().size() : 0;
+        
+        return new StudentPublicDto(
+                student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                coursesCount
         );
     }
     
