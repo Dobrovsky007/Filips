@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kastella-backend-config
+  namespace: kastella
+data:
+  # Server Configuration
+  SERVER_PORT: "8080"
+  
+  # Spring Profile
+  SPRING_PROFILES_ACTIVE: "prod"
+  
+  # Database Configuration - Using External MySQL
+  SPRING_DATASOURCE_URL: "jdbc:mysql://mysql.kosickaakademia.sk:3306/my_academy?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+  SPRING_DATASOURCE_DRIVER_CLASS_NAME: "com.mysql.cj.jdbc.Driver"
+  
+  # JPA Configuration
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "validate"
+  SPRING_JPA_SHOW_SQL: "true"
+  SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL: "true"
+  SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: "org.hibernate.dialect.MySQLDialect"
+  
+  # Flyway Configuration
+  SPRING_FLYWAY_ENABLED: "true"
+  
+  # JVM Optimization
+  JAVA_OPTS: "-Xms512m -Xmx1g -XX:+UseG1GC -XX:+UseStringDeduplication -Djava.security.egd=file:/dev/./urandom"

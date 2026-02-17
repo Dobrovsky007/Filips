@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kastella-backend
+  namespace: kastella
+  labels:
+    app: kastella-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kastella-backend
+  template:
+    metadata:
+      labels:
+        app: kastella-backend
+    spec:
+      containers:
+      - name: kastella-backend
+        image: prestosvk/kastella-backend:v1
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          name: http
+        envFrom:
+        - configMapRef:
+            name: kastella-backend-config
+        - secretRef:
+            name: kastella-backend-secret
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /test
+            port: 8080
+          initialDelaySeconds: 120
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /test
+            port: 8080
+          initialDelaySeconds: 90
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 5

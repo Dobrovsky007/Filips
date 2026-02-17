@@ -15,7 +15,6 @@ import com.project.MyAcademy.service.StudentService;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/kastella")
 @RequiredArgsConstructor
 public class KastellaController {
     
